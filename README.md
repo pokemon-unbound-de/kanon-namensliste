@@ -1,6 +1,8 @@
 # Kanon-Namensliste (offizielle DE/EN-Namen, Gen 1–9)
 
 > **English:** Official German and English names of Pokémon, moves, abilities and items (generations 1–9) in one CSV with a source URL per row. Names are not game text, so the list is public.
+>
+> Pokémon names and terms are trademarks of their respective owners; this list only maps them for translators.
 
 Offizielle deutsche und englische Namen für **Pokémon, Attacken,
 Fähigkeiten und Items** der Hauptspiel-Generationen 1–9 inkl. aktueller
@@ -87,11 +89,11 @@ werden getrennt ausgewiesen, entsprechend [`cache/NOTICE.md`](cache/NOTICE.md):
 
 | Quelle | Lizenz der verwendeten Quellenbestände | Hinweis |
 |---|---|---|
-| PokéWiki | CC BY-NC-SA 4.0 | [Quellenhinweis](https://www.pokewiki.de/Pok%C3%A9Wiki:Urheberrecht) |
+| PokéWiki | CC BY-SA 3.0 DE (Artikeltexte) | [Quellenhinweis](https://www.pokewiki.de/Pok%C3%A9Wiki:Urheberrecht) |
 | Bulbapedia | CC BY-NC-SA 2.5 | [Offizielle Copyrights-Seite](https://bulbapedia.bulbagarden.net/wiki/Bulbapedia:Copyrights); die dort erläuterten Sonderfälle bleiben zu beachten |
 
 Die Zusammenstellung erklärt die unterschiedlichen Quellenbestandteile
-**nicht pauschal zu CC BY-NC-SA 4.0**. Die `quelle`-Spalte verlinkt den jeweils
+**nicht pauschal zu einer gemeinsamen Lizenz**. Die `quelle`-Spalte verlinkt den jeweils
 verwendeten Artikel; die Snapshot-Zuordnung steht in `cache/NOTICE.md`.
 Bearbeitungen dieser Liste: Tabellen zusammengeführt, Namen normalisiert,
 Mehrfachzeilen nach den oben beschriebenen Regeln behandelt und die vier
