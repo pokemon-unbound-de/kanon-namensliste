@@ -55,8 +55,9 @@ da sie in Hauptspielen vorkommen.
 - [Bulbapedia: List of moves in other languages](https://bulbapedia.bulbagarden.net/wiki/List_of_moves_in_other_languages) (HTML)
 - [Bulbapedia: List of items in other languages](https://bulbapedia.bulbagarden.net/wiki/List_of_items_in_other_languages) (HTML)
 
-Die genutzten Seitensnapshots liegen unter [`cache/`](cache/)
-(`*.json` = PokéWiki-wikitext, `bp_*.html` = Bulbapedia-HTML).
+Die Seiten selbst liegen nicht im Repository. `holen_cache.py` lädt sie bei
+Bedarf in einen lokalen Ordner `cache/` (`*.json` = PokéWiki-wikitext,
+`bp_*.html` = Bulbapedia-HTML), siehe „Reproduktion“.
 
 ## Bekannte Besonderheiten
 
@@ -84,32 +85,36 @@ Die genutzten Seitensnapshots liegen unter [`cache/`](cache/)
 
 ## Lizenz
 
-Die Daten stammen von **PokéWiki** und **Bulbapedia**. Ihre Quellenlizenzen
-werden getrennt ausgewiesen, entsprechend [`cache/NOTICE.md`](cache/NOTICE.md):
+**Daten** (`kanon_namen.csv`, `kanon_aliases.csv` und die JSON-Dateien mit
+Namensregeln): Jede Zeile behält die Lizenz ihrer Quelle, die in der Spalte
+`quelle` verlinkt ist. Es gibt keine gemeinsame Lizenz für die Daten.
 
 | Quelle | Lizenz der verwendeten Quellenbestände | Hinweis |
 |---|---|---|
 | PokéWiki | CC BY-SA 3.0 DE (Artikeltexte) | [Quellenhinweis](https://www.pokewiki.de/Pok%C3%A9Wiki:Urheberrecht) |
 | Bulbapedia | CC BY-NC-SA 2.5 | [Offizielle Copyrights-Seite](https://bulbapedia.bulbagarden.net/wiki/Bulbapedia:Copyrights); die dort erläuterten Sonderfälle bleiben zu beachten |
 
-Die Zusammenstellung erklärt die unterschiedlichen Quellenbestandteile
-**nicht pauschal zu einer gemeinsamen Lizenz**. Die `quelle`-Spalte verlinkt den jeweils
-verwendeten Artikel; die Snapshot-Zuordnung steht in `cache/NOTICE.md`.
 Bearbeitungen dieser Liste: Tabellen zusammengeführt, Namen normalisiert,
 Mehrfachzeilen nach den oben beschriebenen Regeln behandelt und die vier
 Fähigkeits-Artikelsuffixe aus dem Anzeigenamen entfernt. Quellen-URLs bleiben
 erhalten. Bei Weitergabe die jeweilige Quellenangabe und Lizenz mitführen.
 
+**Code** (`parse_kanon.py`, `holen_cache.py`, Tests): MIT, siehe [LICENSE](LICENSE).
+
 ## Reproduktion
 
 ```
+python3 holen_cache.py
 python3 parse_kanon.py
 ```
 
-Deterministisch, offline (nur `cache/`), Python 3.9+ ohne Zusatzpakete.
-Erstellt `kanon_namen.csv` neu und gibt Count-Report, DE-Duplikate und
-Quell-Abweichungen aus. Bei Quellen-Update: Snapshots in `cache/`
-ersetzen (URLs oben), dann neu ausführen.
+`holen_cache.py` lädt die fünf Quellseiten in den lokalen Ordner `cache/`
+(in `.gitignore`) und schreibt `cache/QUELLEN.json` mit Quell-URL,
+Abrufdatum und Lizenz je Datei. `--neu` holt alle Seiten erneut.
+`parse_kanon.py` arbeitet danach deterministisch und offline, Python 3.9+
+ohne Zusatzpakete. Es erstellt `kanon_namen.csv` neu und gibt Count-Report,
+DE-Duplikate und Quell-Abweichungen aus. Neu geholte Seiten können neuere
+Einträge enthalten als der Stand 2026-10-27 der Liste.
 
 
 ## CX076: elf angefragte Namen und Generationsgrenzen
