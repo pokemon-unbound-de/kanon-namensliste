@@ -5,7 +5,7 @@ Diese Dateien sind Seitensnapshots (2026-10-27) von **PokéWiki**
 Lizenz je Quelle:
 
 - `*.json` — PokéWiki-wikitext (via MediaWiki-API):
-  **CC BY-NC-SA 4.0**
+  **CC BY-SA 3.0 DE**
 - `bp_*.html` — Bulbapedia-HTML: **CC BY-NC-SA 2.5**
   (offizielle Bulbapedia-Aussage, [Bulbapedia:Copyrights](https://bulbapedia.bulbagarden.net/wiki/Bulbapedia:Copyrights),
   am 2026-10-28 per Web-Prüfung verifiziert: Artikel, die nach
