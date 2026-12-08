@@ -1,0 +1,3 @@
+# Quellseiten von PokéWiki und Bulbapedia, lokal per holen_cache.py
+cache/
+__pycache__/
